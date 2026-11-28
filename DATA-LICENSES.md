@@ -111,6 +111,8 @@ Cartes postales : photos libres de Wikimedia Commons, réduites (environ 640 px 
 | `data/cities/compiegne/postcards/cmp_pont.jpg` (carte postale « Pont Louis-XV ») | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Compi%C3%A8gne_(60),_pont_Solf%C3%A9rino_sur_l%27Oise_1.jpg ; auteur : P.poschadel (2013-04-07) | CC BY-SA 3.0 |
 | `data/cities/compiegne/postcards/cmp_gare.jpg` (carte postale « Gare de Compiègne », recadrée (haut de la photo)) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Compi%C3%A8gne_(60),_gare_SNCF,_fa%C3%A7ade_sur_la_place_de_la_gare_1.jpg ; auteur : P.poschadel (2013-04-07) | CC BY-SA 3.0 |
 | `data/cities/compiegne/postcards/cmp_jaux.jpg` (carte postale « Église Saint-Pierre de Jaux ») | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Jaux_(60),_%C3%A9glise_Saint-Pierre.jpg ; auteur : P.poschadel (2012-09-30) | CC BY-SA 3.0 |
+| `data/cities/aix/postcards/rotonde.jpg` (carte postale « Fontaine de la Rotonde », recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aix_-_Rotunda_1860.JPG ; auteur : Ballista | CC BY-SA 3.0 |
+| `data/cities/aix/postcards/vasarely.jpg` (carte postale « Fondation Vasarely », recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Fondation_Vasarely_avec_bassin.jpg ; auteur : Ugo V | CC BY-SA 4.0 |
 
 ## Édition NaTran (27 nov., `BRAND=natran`, fichier `terrascan.html`)
 
