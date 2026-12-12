@@ -3,6 +3,9 @@
 | Données | Source | Licence |
 |---|---|---|
 | Rues, emprises des bâtiments, parcs, arbres, tram, commerces (`data/map.osm` : extrait Overpass du 13 novembre 2026, 47,1950–47,2115 N, −1,5960 – −1,5670 E ; `data/world_raw.json`) | © contributeurs OpenStreetMap | ODbL 1.0 |
+| Tunnels ferroviaires de Nantes (tunnel de Chantenay, galeries de la Bourse et de la Héronnière ; `data/cities/nantes/osm_rail_tunnels.json`, extrait Overpass du 7 déc. 2026) | © contributeurs OpenStreetMap | ODbL 1.0 |
+| Voies ferrées d'Aix, de Compiègne et de Nantes : ponts, tunnels, tranchées, passages à niveau (`data/cities/<ville>/osm_rails.json`, extrait Overpass du 8 déc. 2026 ; converti par `tools/rail_struct.py`) | © contributeurs OpenStreetMap | ODbL 1.0 |
+| Clôtures, murs, haies et portails de Nantes (`data/cities/nantes/osm_barriers.txt`, extrait Overpass du 8 déc. 2026 ; `fences.json` produit par `src/make_fences.py`, avec les façades de parcelles du cadastre là où OSM n’a rien) | © contributeurs OpenStreetMap ; IGN Parcellaire Express | ODbL 1.0 ; Licence Ouverte Etalab 2.0 |
 | Hauteurs des bâtiments (`data/bdtopo.json`) | IGN, BD TOPO® | Licence Ouverte 2.0 (Etalab) |
 | Relief (grille d'altitude dans `data/world_raw.json`) | IGN, RGE ALTI® | Licence Ouverte 2.0 (Etalab) |
 | Limites des parcelles (`data/cadastre.json`, clôtures cassables) | IGN, Parcellaire Express (PCI) | Licence Ouverte 2.0 (Etalab) |
@@ -13,6 +16,17 @@
 ## Bibliothèque de code
 
 `tools/vendor/three-r128.min.js` : three.js r128 (© 2010-2021 Three.js Authors, licence MIT, mention en tête du fichier), intégrée aux builds portail et bureau (`tools/build_portal.sh`) ; les autres pages la chargent depuis cdnjs.
+
+## Modèles 3D libres de Sweet Home 3D (CC BY 3.0)
+
+Téléchargés le 9 déc. 2026 depuis https://www.sweethome3d.com/fr/modeles-3d-gratuits/ (bibliothèque de Resources.blogscopia). Licence Creative Commons Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/) : attribution à **Space Mushrooms** <info@sweethome3d.com> et **Scopia Visual Interfaces Systems, s.l.** (http://www.scopia.es). Les fichiers d'origine ne sont pas dans le dépôt ; le jeu en garde une version allégée et transformée (`tools/assets/bake_model.js`), mention « Modèles 3D Scopia (CC BY 3.0) » dans la ligne de crédits du jeu.
+
+| Modèle du jeu | Fichier d'origine | Emploi |
+|---|---|---|
+| `data/models/autobus.json` (4 000 triangles, 11 103 à l'origine ; bandes repeintes dans le vert du bus du jeu) | « City bus », `cityBus.zip` (Scopia) | bus des lignes de toutes les villes (`src/gx/traffic.js`, `makeBus`) |
+| `data/models/candelabre.json` (159 triangles, 871 à l'origine) | « Street light », `candelabre.zip` (Scopia) | lampadaires des centres anciens : Nantes, bourg de Chantenay, vieil Aix et quartier Mazarin, centre de Compiègne (`modules.lampModel: "candelabre"`, `lampZones`) ; mât repeint en gris-vert foncé |
+| `data/models/tgv_motrice.json` (2 485 triangles) et `data/models/tgv_voiture.json` (1 194 triangles) | « Locomotive », `locomotive.zip`, et « Wagon », `wagon.zip` (Scopia) | TGV de Nantes (`modules.trainModel: "scopia"`, `src/gx/trains.js`) ; bandeau bleu foncé, pantographe replié, fenêtres éclairées la nuit et feux ajoutés par le jeu |
+| `data/models/pan_poteau.json` (870 triangles) et `data/models/pan_bras.json` (54 triangles) | « Passage à niveau », `passage-a-niveau.zip` (Scopia) | passages à niveau de Compiègne (`levelCrossings` du paquet, `src/gx/levelcross.js`) ; couleurs unies tirées des matériaux ; bras rayé, bande du poteau, feu rouge et panneau « Un train peut en cacher un autre » dessinés par le jeu |
 
 ## Modèles 3D achetés ou téléchargés (CGTrader)
 
@@ -113,6 +127,15 @@ Cartes postales : photos libres de Wikimedia Commons, réduites (environ 640 px 
 | `data/cities/compiegne/postcards/cmp_jaux.jpg` (carte postale « Église Saint-Pierre de Jaux ») | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Jaux_(60),_%C3%A9glise_Saint-Pierre.jpg ; auteur : P.poschadel (2012-09-30) | CC BY-SA 3.0 |
 | `data/cities/aix/postcards/rotonde.jpg` (carte postale « Fontaine de la Rotonde », recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aix_-_Rotunda_1860.JPG ; auteur : Ballista | CC BY-SA 3.0 |
 | `data/cities/aix/postcards/vasarely.jpg` (carte postale « Fondation Vasarely », recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Fondation_Vasarely_avec_bassin.jpg ; auteur : Ugo V | CC BY-SA 4.0 |
+| `data/cities/aix/postcards/quatre_dauphins.jpg` (carte postale « Fontaine des Quatre-Dauphins », recadrée 600 × 400 sans les passants) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Aix-Fontaine_des_Quatre-Dauphins-bjs180814-01.jpg ; auteur : Bjs | CC BY-SA 4.0 |
+| `data/surveys/marseillaise.json` et `architecture.buildings` des paquets Chantenay et Nantes (relevé à l’œil des façades de la rue de la Marseillaise : matériau, teinte, type ; aucune image reprise) | Panoramax, séquence du 17 avril 2026, https://api.panoramax.xyz | Licence Ouverte Etalab 2.0 |
+| `data/surveys/bouffay.json` (relevé à l’œil des rues du Bouffay : maisons à pans de bois ; aucune image reprise) | Panoramax, séquences des 26 et 28 juin 2025 et du 16 avril 2026, https://api.panoramax.xyz | CC BY-SA 4.0 et Licence Ouverte Etalab 2.0 |
+| Rez-de-chaussée de La Cigale, place Graslin (`kind: shopfront` du paquet de Nantes : pilastres à panneaux blancs, vitrages à petits carreaux, soubassement sombre, relevés à l’œil ; aucune image reprise) | Panoramax, vue du 3 juillet 2025, https://api.panoramax.xyz | Licence Ouverte Etalab 2.0 |
+| `data/cities/nantes/postcards/museum.jpg` (Muséum d’histoire naturelle, recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Nantes_MuseumHN.jpg ; auteur : Pymouss44 | CC BY-SA 3.0 |
+| `data/cities/nantes/postcards/gareNantes.jpg` (gare de Nantes, recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Gare_SNCF_Nantes.JPG ; auteur : Adam Bishop | CC BY-SA 3.0 |
+| `data/cities/nantes/postcards/bonPort.jpg` (Notre-Dame-de-Bon-Port, recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Iliz_Notre-Dame_de_Bon-Port_(Naoned).JPG ; auteur : Gwendal | CC BY-SA 3.0 |
+| `data/cities/nantes/postcards/feydeau.jpg` (mascaron de l’île Feydeau, recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Mascaron_Ile_Feydeau_Nantes.JPG ; auteur : Clément Beckert | CC BY-SA 3.0 |
+| `data/cities/nantes/postcards/citeCongres.jpg` (Cité des congrès, recadrée 600 × 400) | Wikimedia Commons, https://commons.wikimedia.org/wiki/File:La-cite-nantes.jpg ; auteur : LisaRlld | CC BY-SA 4.0 |
 
 ## Édition NaTran (27 nov., `BRAND=natran`, fichier `terrascan.html`)
 
