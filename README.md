@@ -4,7 +4,7 @@ Combat de voitures façon fin des années 90, dans les **vraies rues de Nantes**
 
 **Jouer en ligne : https://bi-cell44.github.io/Gangstamen/**
 
-Un jeu gratuit de T&A Studio (Turf & Asphalt), une petite équipe bénévole qui fait aussi [Turf Hockey 3D](https://bi-cell44.github.io/hockey-en-ligne/). Tes retours et ton soutien nous aident : [Ko-fi](https://ko-fi.com/hockey3d) · remarques et bugs : jeu.gangstamen@gmail.com.
+Un jeu gratuit de T&A Studio (Turf & Asphalt), une petite équipe bénévole qui fait aussi [Turf Hockey 3D](https://bi-cell44.github.io/hockey-en-ligne/). Tes retours et ton soutien nous aident : [Ko-fi](https://ko-fi.com/tandastudio) · remarques et bugs : jeu.gangstamen@gmail.com.
 
 ## Jouer
 
