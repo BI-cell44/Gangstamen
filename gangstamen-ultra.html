@@ -567,6 +567,41 @@ body.portal a[href^="http"] { pointer-events: none; color: inherit; text-decorat
 .cityList .mbtn small, #cityPair .mbtn small { display: block; font-weight: 400; opacity: .75; font-size: .8em; }
 #cityMsg .bar { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); margin-top: 6px; overflow: hidden; }
 #cityMsg .bar i { display: block; height: 100%; background: #f2c81e; transition: width .6s; }
+/* T&A Studio : conserver les deux actions, même sur mobile. */
+.menu .pair.projet { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,1fr); align-items:stretch; max-width:100%; }
+.menu .projet .pLab { align-self:center; }
+.menu .projet .mbtn { white-space:normal; overflow-wrap:anywhere; text-align:center; }
+#vSupport .menu a.mbtn { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; box-sizing:border-box; max-width:100%; }
+#vSupport .menu a.mbtn small { line-height:1.35; }
+@media (max-width: 720px) {
+  .menu .pair.projet { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .menu .projet .pLab { grid-column:1 / -1; }
+  #vSupport .menu a.mbtn small { flex-basis:100%; }
+}
+
+.spWrap:not(.spFull) .spTools,.spWrap:not(.spFull) .spConfirm,.spFull .spExpand { display:none; }
+.spWrap .mbtn,.spCard .mbtn { min-height:44px; background:#171321; line-height:1.15; }
+.spWrap .mbtn:hover,.spWrap .mbtn:focus,.spCard .mbtn:focus { background:var(--magenta); }
+.spExpand { position:absolute; bottom:6px; left:50%; transform:translateX(-50%); white-space:nowrap; }
+.spFull canvas { cursor:crosshair; touch-action:none; }
+.spTools { position:absolute; left:max(8px,env(safe-area-inset-left)); top:max(8px,env(safe-area-inset-top)); display:flex; gap:6px; }
+.spTools button { min-width:44px; }
+.spConfirm { position:absolute; bottom:max(10px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; padding:8px 12px; background:#171321; color:white; font:600 16px/1.3 var(--body); width:max-content; max-width:94vw; box-sizing:border-box; border-radius:8px; }
+.spConfirm .spGo { white-space:nowrap; font-size:18px; min-height:44px; padding:8px 12px; }
+.spPin { position:absolute; pointer-events:none; transform:translate(-50%,-50%); width:20px; height:20px; border:3px solid white; box-shadow:0 0 0 3px #160c21,0 0 0 8px #fc247655; background:var(--magenta); border-radius:50%; }
+.spWrap .spTip { max-width:85vw; white-space:normal; }
+@media(max-width:700px) {
+  #spawnMap .spCard { width:96vw; box-sizing:border-box; padding:12px; transform:none; grid-template-columns:minmax(0,1fr)!important; }
+  .spCard .spWrap { width:100%; }
+  .spCard .spWrap canvas { width:100%; height:auto; max-width:100%!important; }
+  .spCard input.spAddr { font-size:16px!important; min-height:44px; }
+}
+#bugSent { color:#fff; background:#171321; border:2px solid #fff; padding:20px; width:min(440px,90vw); max-height:85dvh; box-sizing:border-box; overflow:auto; overflow-wrap:anywhere; font:16px/1.45 var(--body); }
+#bugSent::backdrop { background:#0d0a14cf; }
+#bugSent .bugMail { display:block; font-size:18px; margin:12px 0; }
+#bugSent h2 { font-size:24px; margin:0 0 12px; }
+#bugSent button { margin-top:12px; }
+#bugSent button { min-height:44px; }
 </style>
 
 <div id="view" class="retro"></div>
@@ -608,13 +643,13 @@ body.portal a[href^="http"] { pointer-events: none; color: inherit; text-decorat
       <div class="menu">
         <button class="big hdOnly" id="startFree" hidden>Conduite libre · choisis où démarrer<small>Courses et défis dans le quartier</small></button>
         <!-- (12 déc., user : « le menu solo a 3 boutons dont le dernier revient à la ligne : un menu intermédiaire pour choisir le mode ») -->
-        <div class="pair"><span class="pLab">Solo</span><button class="mbtn" id="soloGo" data-go="vSolo">Jouer en solo<small>Chasse aux Rapaces, campagne, partie rapide</small></button></div>
+        <div class="pair"><span class="pLab">Solo</span><button class="mbtn" id="soloGo" data-go="vSolo">Solo</button></div>
         <!-- (12 déc., user) « Joue dans ta ville » retiré du menu : le service qui fabrique la ville n’est pas en ligne -->
         <div class="pair"><span class="pLab">Multijoueur</span><button class="mbtn" data-go="vSplit">Écran partagé · 2 à 4</button><button class="mbtn soon" data-go="vSoon">En ligne · jusqu'à 12<small>Bientôt</small></button></div>
         <div class="pair"><span class="pLab">Ton profil</span><button class="mbtn hdOnly" data-go="vCar" hidden>Ta caisse</button><button class="mbtn" data-go="vSave">Sauvegardes</button><span class="rankLine" id="rankLine"></span></div>
         <div class="pair"><span class="pLab">Paramètres</span><button class="mbtn" data-go="vCtrl">Commandes</button><button class="mbtn" data-go="vOpt">Son et options</button></div>
         <!-- (12 déc., user) soutien du projet (Ko-fi commun avec Turf Hockey 3D) et signalement d’un bug -->
-        <div class="pair"><span class="pLab">Le projet</span><button class="mbtn" data-go="vSupport">Soutenir · nos jeux<small>Le jeu t’a plu ? Offre-nous un café</small></button><button class="mbtn" data-go="vBug">Ton avis, un bug ?</button></div>
+        <div class="pair projet"><span class="pLab">Le projet</span><button class="mbtn" data-go="vSupport">Soutenir · Nos jeux</button><button class="mbtn" data-go="vBug">Un avis, un bug ?</button></div>
       </div>
       <div class="drvBox hdOnly" hidden><span class="lab">Conduite</span><div id="physSeg"><button class="drvBtn" data-v="arcade">Arcade<small>Ça glisse, ça pardonne</small></button><button class="drvBtn" data-v="real">Réaliste<small>Freinage, adhérence, poids</small></button></div></div>
       </div>
@@ -646,7 +681,7 @@ body.portal a[href^="http"] { pointer-events: none; color: inherit; text-decorat
       <div class="supportBox"><img id="supportQr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALkAAAC5AQAAAABc1qPxAAABqElEQVR42u1YMY7bMBCctQSQHf0D6iWi09yfAtiQDAW4Z0VUPkL+gOxoQPKkMK67tBsgOVYEthju7GB2QCE+PfcT/nC+Cv9AoYrICceADYcgiohVfNVErnhPdqyGEJKalBxigWNA9DMsqgzq8+hSnfJD2t8RQ3arW6iuxI4NdUej9NnCMWmC30UuOIL9Vb4HUES0wHvA8XWpbxtgAvVoB1mm1KR0ZCxTaqMjSc5K4NxhWACMgIdwoVECPwHVsJ7ckrA5Rq44pOnRTiaMjgmhTMk83Q5F2gs8AMCsbqGJXJLRnLlvgR/+EqgnuBNQ++zu50MgXNhQ9bYaSM5ogbvn082AlC4pdo4rbDx3Ub6VLrXR7are/p4Qcu8RZffY8MNbPXutjwGbuw2MF8D8PJes2LlbUhsrE4R9tiHPqt5+9WZFR/N8bdOrVxScW1IL5RiwATAsyFY5vbo9I+RbwIYuNc2VSsYykat77TdN2nGIhbsNCNnwIecpagfIapIEv2euuAerDO5mYKszbCj66fU1/fuADVNsyum17rD0u39cXK/WuXx9Dvx3hd/WRQPGYA7FeAAAAABJRU5ErkJggg==" alt="Code QR vers la page Ko-fi" width="180" height="180"><div><p>Scanne ce code avec l’appareil photo de ton téléphone, ou clique sur le lien : tu choisis le montant et tu paies par carte ou PayPal sur Ko-fi.</p><a class="supportLink" href="https://ko-fi.com/tandastudio" target="_blank" rel="noopener noreferrer">ko-fi.com/tandastudio</a><p class="fine">Le même Ko-fi soutient tous les jeux de T&amp;A Studio.</p></div></div>
       <!-- (12 déc., user) pubs croisées : les autres jeux de T&A Studio -->
       <h3 style="margin:4px 0 0">Nos autres jeux, gratuits eux aussi</h3>
-      <div class="menu"><a class="mbtn" href="https://bi-cell44.github.io/hockey-en-ligne/" target="_blank" rel="noopener">Turf Hockey 3D<small>Le hockey sur gazon et en salle, seul ou à plusieurs</small></a><a class="mbtn" href="https://bi-cell44.github.io/Cube-Adventure/" target="_blank" rel="noopener">Cube Adventure<small>Un monde de blocs, des slimes et des boss géants</small></a><a class="mbtn" href="https://bi-cell44.github.io/Bunker3D/" target="_blank" rel="noopener">Dernier Bunker<small>Défends ton bunker contre les vagues de monstres</small></a></div>
+      <div class="menu"><a class="mbtn" href="https://bi-cell44.github.io/hockey-en-ligne/" target="_blank" rel="noopener">Turf Hockey 3D <small>Le hockey sur gazon et en salle, seul ou à plusieurs</small></a><a class="mbtn" href="https://bi-cell44.github.io/Cube-Adventure/" target="_blank" rel="noopener">Cube Adventure <small>Un monde de blocs, des slimes et des boss géants</small></a><a class="mbtn" href="https://bi-cell44.github.io/Bunker3D/" target="_blank" rel="noopener">Dernier Bunker <small>Défends ton bunker contre les vagues de monstres</small></a></div>
       <div class="menu"><button class="mbtn" data-go="vMain">Retour</button></div>
     </section>
 
@@ -663,7 +698,7 @@ body.portal a[href^="http"] { pointer-events: none; color: inherit; text-decorat
       <p class="fine">Le signalement contient ton commentaire, le pseudo choisi, la ville, ta position dans le jeu, tes réglages et ton navigateur. Aucune autre donnée personnelle.</p>
       <p class="fine bugErr" id="bugErr"></p>
       <div class="menu"><button class="big" id="bugGo">Enregistrer le signalement</button><button class="mbtn" data-go="vMain">Retour</button></div>
-      <div id="bugSent" hidden><p>Dernière étape : envoie le fichier <b id="bugFile"></b> (dossier Téléchargements) en pièce jointe d’un mail à cette adresse :</p><a id="bugMail" class="bugMail"></a><p class="fine">Clique sur l’adresse pour ouvrir ta messagerie, puis ajoute le fichier en pièce jointe (trombone) : il ne peut pas être joint automatiquement. Merci !</p></div>
+      <dialog id="bugSent" aria-labelledby="bugTitle"><h2 id="bugTitle">Envoie ton signalement</h2><p>Le téléchargement est lancé. Ouvre ta messagerie et joins ce fichier depuis tes téléchargements :</p><p><b id="bugFile"></b></p><p><a id="bugMail" class="bugMail"></a></p><p>Le lien prépare le message. Utilise le trombone pour ajouter le fichier JSON avant l’envoi.</p><form method="dialog"><button class="mbtn">Fermer</button></form></dialog>
     </section>
 
     <section id="vHunt" class="view" hidden>
@@ -7947,7 +7982,7 @@ function showView(id) {
   if (id === 'vMain') rankLine();
   if (id === 'vMain') { const b = $('startFree') && !$('startFree').hidden ? $('startFree') : $('soloGo'); document.querySelectorAll('#title .here').forEach(e => e.remove()); if (b && !settings.played) b.insertAdjacentHTML('afterbegin', '<span class="here">Commence ici</span>'); if (HD && gx && gx.dailyBox) gx.dailyBox(document.querySelector('#vMain .drvBox')); }
   const f = document.querySelector('#' + id + ' .big, #' + id + ' .mbtn, #' + id + ' input'); if (f) f.focus();
-  if (id === 'vBug') { $('bugSent').hidden = true; $('bugErr').textContent = ''; }
+  if (id === 'vBug') { $('bugSent').close(); $('bugErr').textContent = ''; }
   if (id === 'vOnline') { $('nick').value = settings.nick || ''; renderGames(); }
   if (id === 'vCamp' && gx) gx.renderCampaign();
   if (id === 'vCar') renderCarView();
@@ -8263,10 +8298,12 @@ const BugReport = (() => {
     el('bugFile').textContent = name;
     const m = el('bugMail'); m.textContent = ADDR;
     m.href = 'mailto:' + ADDR + '?subject=' + encodeURIComponent('Signalement Gangstamen') + '&body=' + encodeURIComponent('Bonjour,\n\nVoici un signalement du jeu (fichier joint : ' + name + ').\n\nCe que j’ai vu : ' + comment.slice(0, 500) + '\n');
-    el('bugSent').hidden = shared; if (shared) el('bugErr').textContent = 'Merci ! Pense à envoyer le fichier à ' + ADDR + ' si ce n’est pas déjà fait.';
+    if (!shared) el('bugSent').showModal();
+    if (shared) el('bugErr').textContent = 'Merci ! Pense à envoyer le fichier à ' + ADDR + ' si ce n’est pas déjà fait.';
     el('bugTxt').value = '';
     try { Stats.view && Stats.view('bug-sent'); } catch (e) { }
   }
+  el('bugSent').addEventListener('keydown', e => e.stopPropagation());
   el('bugGo').addEventListener('click', send);
   return { ADDR, report, send };
 })();
@@ -14369,10 +14406,10 @@ const gx = !HD ? null : (() => {
       el.style.cssText = 'position:fixed;inset:0;z-index:31;display:grid;place-items:center;background:rgba(13,10,20,.82)';
       // (17 nov., user) a grid of two rows: the map and the list of places, then the postcards and, level with them, the
       // records of the races and challenges
-      el.innerHTML = '<div class="card spCard" style="display:grid;grid-template-columns:auto minmax(250px,auto);gap:10px 18px;align-items:start;max-width:96vw;max-height:94vh;overflow-y:auto"><div class="spWrap" style="position:relative;justify-self:center;line-height:0"><canvas width="640" height="560" style="max-width:46vw;max-height:60vh;border-radius:8px;cursor:zoom-in;background:#1c1a24"></canvas>'
-        + '<button class="mbtn spShrink" hidden>✕ Réduire</button><div class="spTip" hidden></div></div>'
+      el.innerHTML = '<div class="card spCard" style="display:grid;grid-template-columns:auto minmax(250px,auto);gap:10px 18px;align-items:start;max-width:96vw;max-height:94vh;overflow-y:auto"><div class="spWrap" style="position:relative;justify-self:center;line-height:0"><button class="mbtn spExpand">⊕ Agrandir la carte</button><canvas aria-label="Carte des départs" width="640" height="560" style="max-width:46vw;max-height:60vh;border-radius:8px;cursor:zoom-in;background:#1c1a24"></canvas>'
+        + '<button class="mbtn spShrink" hidden>✕ Réduire</button><div class="spPin" aria-hidden="true" hidden></div><div class="spTools"><button class="mbtn spLess" aria-label="Dézoomer">−</button><button class="mbtn spMore" aria-label="Zoomer">+</button></div><div class="spConfirm"><span role="status">Choisis un point, même sans icône.</span><button class="big spGo" hidden>Partir ici</button></div><div class="spTip" hidden></div></div>'
         + '<div style="display:flex;flex-direction:column;gap:6px;min-width:250px"><h2 style="margin:0 0 4px;font-family:var(--display);font-weight:normal;font-size:30px;color:var(--chalk);text-shadow:3px 3px 0 var(--magenta)">Où démarrer ?</h2>'
-        + '<p class="fine" style="margin:0 0 6px">' + (isTouch ? 'Touche un point sur la carte ou choisis dans la liste. Touche la carte pour l’agrandir. En jeu, touche la minicarte pour revenir ici.' : 'Clique un point sur la carte ou choisis dans la liste. Clique sur la carte pour l’agrandir. En jeu, G ou un clic sur la minicarte pour revenir ici.') + '</p>'
+        + '<p class="fine" style="margin:0 0 6px">' + (isTouch ? 'Agrandis la carte puis touche une rue, même sans icône. Valide avec « Partir ici » ou choisis un lieu dans la liste.' : 'Agrandis la carte et clique où tu veux, même sans icône. Confirme le départ sur la rue la plus proche.') + '</p>'
         // (17 nov., user) leave the map without choosing a place (no Échap key on a phone), or back to the title screen
         + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px"><button class="mbtn spStay">Continuer ici</button><button class="mbtn spQuit">Menu principal</button></div><div class="spAddrBox" style="display:flex;flex-direction:column;gap:4px;margin:0 0 8px"><label class="fine" style="margin:0">Ou démarre à une adresse :</label><input class="spAddr" list="spAddrList" autocomplete="off" spellcheck="false" placeholder="Rue, lieu ou adresse…" style="font:inherit;font-size:15px;padding:7px 10px;border-radius:6px;border:1px solid #fff4;background:#0d0a14;color:var(--chalk)"><datalist id="spAddrList"></datalist><span class="spAddrMsg fine" style="margin:0;min-height:1em"></span></div><div class="spList" style="display:flex;flex-direction:column;gap:5px"></div></div>'
         + '<div class="spCards fine" style="max-width:46vw;max-height:26vh;overflow-y:auto;font-size:13px"></div>'
@@ -14382,17 +14419,56 @@ const gx = !HD ? null : (() => {
       // on a found postcard shows it, on a race or a challenge names it; the wheel zooms; « Réduire » or Échap goes back.
       // Hovering any icon names it (a tap does the same on a phone)
       const wrap = el.querySelector('.spWrap'), tip = el.querySelector('.spTip'), shrink = el.querySelector('.spShrink');
+      const msg = wrap.querySelector('.spConfirm span'), go = wrap.querySelector('.spGo');
+      wrap.querySelector('.spExpand').onclick = () => setBig(true);
+      go.onclick = () => { if (pending) choose(pending); };
+      function zoomer(factor) {
+        const [x,z] = pending ? [pending.x, pending.z] : fromEvent({ clientX:innerWidth/2, clientY:innerHeight/2 });
+        zoom.z = Math.max(1, Math.min(6, zoom.z * factor));
+        zoom.x = x; zoom.cz = z; draw(lastSel); positionPin();
+      }
+      wrap.querySelector('.spMore').onclick = () => zoomer(1.6);
+      wrap.querySelector('.spLess').onclick = () => zoomer(1/1.6);
+      window.addEventListener('resize', () => { if (big) resizeMap(); });
       shrink.addEventListener('click', e => { e.stopPropagation(); setBig(false); });
-      cv.addEventListener('wheel', e => { if (!big) return; e.preventDefault(); const [x, z] = fromEvent(e); zoom.z = Math.max(1, Math.min(6, zoom.z * (e.deltaY < 0 ? 1.4 : 1 / 1.4))); if (zoom.z < 1.05) zoom.z = 1; else { zoom.x = x; zoom.cz = z; } draw(lastSel); }, { passive: false });
+      cv.addEventListener('wheel', e => { if (!big) return; e.preventDefault(); const [x, z] = fromEvent(e); zoom.z = Math.max(1, Math.min(6, zoom.z * (e.deltaY < 0 ? 1.4 : 1 / 1.4))); if (zoom.z < 1.05) zoom.z = 1; else { zoom.x = x; zoom.cz = z; } draw(lastSel); positionPin(); }, { passive: false });
       const hitAt = e => { const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) * cv.width / r.width, my = (e.clientY - r.top) * cv.height / r.height; let best = null, bd = 1e9; for (const h of hits) { const d = Math.hypot(h.x - mx, h.y - my); if (d < h.r && d < bd) { bd = d; best = h; } } return best; };
-      const showTip = (h, e) => { if (!h) { tip.hidden = true; return; } const r = wrap.getBoundingClientRect(); tip.textContent = h.label; tip.hidden = false; tip.style.left = Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 6) + 'px'; tip.style.top = Math.max(4, e.clientY - r.top - 34) + 'px'; };
-      cv.addEventListener('mousemove', e => { const h = hitAt(e); showTip(h, e); cv.style.cursor = !big ? 'zoom-in' : h && h.act ? 'pointer' : h ? 'pointer' : 'default'; });
+      const showTip = (h, e) => { if (!h) { tip.hidden = true; return; } const r = wrap.getBoundingClientRect(); tip.textContent = h.label; tip.hidden = false; tip.style.left = Math.max(4, Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 6)) + 'px'; tip.style.top = Math.max(4, e.clientY - r.top - 34) + 'px'; };
+      // Distinguer une sélection d'un déplacement dans la carte agrandie.
+      let drag = null, moved = false, frame = 0;
+      cv.addEventListener('pointerdown', e => {
+        if (!big || !e.isPrimary || e.button !== 0) return;
+        moved = false;
+        if (zoom.z <= 1) return;
+        drag = { id:e.pointerId, x:e.clientX, y:e.clientY, cx:zoom.x, cz:zoom.cz };
+        cv.setPointerCapture(e.pointerId);
+      });
+      cv.addEventListener('pointermove', e => {
+        if (!big || !drag || drag.id !== e.pointerId) return;
+        const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+        if (!moved && Math.hypot(dx,dy) < 7) return;
+        moved = true;
+        zoom.x = drag.cx - dx*cv.width/cv.clientWidth/view.k;
+        zoom.cz = drag.cz - dy*cv.height/cv.clientHeight/view.k;
+        if (!frame) frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (big) { draw(lastSel); positionPin(); }
+        });
+      });
+      cv.addEventListener('lostpointercapture', () => { drag = null; });
+      cv.addEventListener('mousemove', e => { const h = hitAt(e); showTip(h, e); cv.style.cursor = !big ? 'zoom-in' : h ? 'pointer' : 'crosshair'; });
       cv.addEventListener('mouseleave', () => { tip.hidden = true; });
       cv.addEventListener('click', e => {
         if (!big) { setBig(true); return; }
+        if (moved) { moved = false; return; }
         const h = hitAt(e);
-        if (h && h.spot) choose(h.spot); else if (h && h.card) showPostcard(h.card.s, 0); else if (h) showTip(h, e);
-        else { const [x, z] = fromEvent(e), sp = spotAt(x, z, 'Point choisi sur la carte'); if (sp) choose(sp); else showTip({ label: 'Pas de rue praticable ici : clique plus près d’une rue' }, e); }
+        if (h && h.card) return showPostcard(h.card.s, 0);
+        if (h && !h.spot) return showTip(h, e);
+        tip.hidden = true;
+        const [x,z] = fromEvent(e);
+        pending = h ? h.spot : spotAt(x,z,'Point choisi sur la carte');
+        msg.textContent = pending ? (h ? pending.name : 'Départ sur la rue la plus proche') : 'Pas de rue ici. Choisis un point plus près de la route.';
+        positionPin();
       });
       // (12 déc., user : « pouvoir démarrer sur un point au choix de la carte, sur la route la plus proche, ou en saisissant
       // une adresse avec aide à la complétion ») Recherche : noms de rues de la carte (hors ligne), puis le service de
@@ -14423,13 +14499,32 @@ const gx = !HD ? null : (() => {
       return spots;
     }
     const zoom = { z: 1, x: 0, cz: 0 }; let big = false, lastSel = null, hits = [], holder = null;
+    let pending = null;
+    function positionPin() {
+      const pin = cv.parentNode.querySelector('.spPin'), go = cv.parentNode.querySelector('.spGo');
+      pin.hidden = go.hidden = !pending;
+      if (!pending) return;
+      const [x,y] = toMap(pending.x,pending.z);
+      pin.style.left = 100*x/cv.width + '%'; pin.style.top = 100*y/cv.height + '%';
+      if (x<0 || y<0 || x>cv.width || y>cv.height) {
+        pending = null; pin.hidden = go.hidden = true;
+        cv.parentNode.querySelector('.spConfirm span').textContent = 'Choisis un point sur la carte.';
+      }
+    }
     function setBig(on) {
       big = on; zoom.z = 1; const wrap = cv.parentNode; wrap.classList.toggle('spFull', on);
       // out of the menu card while full screen (the card is tilted: a fixed child would stay inside it)
       if (on) { holder = holder || document.createComment('map'); wrap.replaceWith(holder); document.body.append(wrap); } else if (holder && holder.parentNode) holder.replaceWith(wrap); wrap.querySelector('.spShrink').hidden = !on; wrap.querySelector('.spTip').hidden = true;
+      pending = null;
+      wrap.querySelector('.spConfirm span').textContent = 'Choisis un point, même sans icône. Zoome puis fais glisser la carte.';
+      resizeMap();
+      (on ? wrap.querySelector('.spShrink') : wrap.querySelector('.spExpand')).focus({preventScroll:true});
+    }
+    function resizeMap() {
+      const on = big;
       const dpr = Math.min(2, devicePixelRatio || 1);
       if (on) { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); } else { cv.width = 640; cv.height = 560; }
-      draw(lastSel);
+      draw(lastSel); positionPin();
     }
     // (12 déc.) Point de départ libre : la rue praticable la plus proche (nœud du graphe des rues), dans la zone de jeu.
     function spotAt(x, z, name) {
@@ -14496,7 +14591,7 @@ const gx = !HD ? null : (() => {
       const x0 = CX - HX, x1 = CX + HX, z0 = CZ - HZ, z1 = CZ + HZ, k0 = Math.min((W_ - 30) / (x1 - x0), (H_ - 30) / (z1 - z0));
       if (zoom.z > 1) { // keep the zoomed window inside the area
         const k = k0 * zoom.z, hw = W_ / 2 / k, hh = H_ / 2 / k;
-        zoom.x = Math.max(x0 + hw - 15 / k, Math.min(x1 - hw + 15 / k, zoom.x)); zoom.cz = Math.max(z0 + hh - 15 / k, Math.min(z1 - hh + 15 / k, zoom.cz));
+        zoom.x = 2*hw > x1-x0 ? CX : Math.max(x0 + hw - 15 / k, Math.min(x1 - hw + 15 / k, zoom.x)); zoom.cz = 2*hh > z1-z0 ? CZ : Math.max(z0 + hh - 15 / k, Math.min(z1 - hh + 15 / k, zoom.cz));
         view = { x0, z0, k, ox: W_ / 2 - (zoom.x - x0) * k, oy: H_ / 2 - (zoom.cz - z0) * k };
       } else view = { x0, z0, k: k0, ox: (W_ - (x1 - x0) * k0) / 2, oy: (H_ - (z1 - z0) * k0) / 2 };
       const k = view.k;
@@ -14568,7 +14663,7 @@ const gx = !HD ? null : (() => {
       { const side = el.querySelector('.spSide'); side.innerHTML = '<b>Courses et défis</b> (mêmes icônes sur la carte) :<br>' + actRecords().map(r => '<img src="' + actIconURL(r.kind === 'race', !unlocked(r.id)) + '" alt="" style="width:18px;height:18px;vertical-align:-4px;margin-right:6px">' + r.name + ' : ' + (unlocked(r.id) ? r.best || '—' : 'à débloquer (' + (LOCK_TXT[r.id] || 'plus tard') + ')')).join('<br>');
         const pc = postcards(), nf = pc.filter(p => p.text).length, h = document.createElement('div'); h.style.marginTop = '12px'; h.innerHTML = '<b>Cartes postales</b> : ' + nf + ' / ' + pc.length + ' lieux découverts. Sur la carte : une petite carte là où tu l’as trouvée (clique pour la revoir), « ? » là où il en reste une.'; const cards = el.querySelector('.spCards'); cards.innerHTML = ''; cards.append(h); h.style.marginTop = '0'; postcardGallery(h); }
       if (big) setBig(false);
-      open = true; blocking = true; el.hidden = false; draw(null); list.firstChild.focus();
+      open = true; blocking = true; el.hidden = false; draw(null); el.querySelector('.spCard').scrollTop = 0; el.querySelector('.spExpand').focus({preventScroll:true});
     }
     // (17 nov., user) Échap steps back one level: the postcard shown, then the full screen map, then the map itself
     function escape() { const pc = $('postcard'); if (pc && !pc.hidden && pc.className === 'big') pc.hidden = true; else if (big) setBig(false); else close(); }
