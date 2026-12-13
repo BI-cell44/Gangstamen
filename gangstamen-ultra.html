@@ -691,6 +691,7 @@ body.portal a[href^="http"] { pointer-events: none; color: inherit; text-decorat
       <p>Le jeu est fait par une équipe bénévole sur son temps libre : nous sommes preneurs de toutes tes remarques. Une idée, une critique, un compliment ? Écris-nous : <a id="feedback" class="bugMail" style="font-size:19px" href="mailto:jeu.gangstamen@gmail.com?subject=Une%20remarque%20sur%20Gangstamen" target="_blank" rel="noopener">jeu.gangstamen@gmail.com</a></p>
       <h3 style="margin:6px 0 0">Signaler un bug</h3>
       <p class="bugUtile">Chaque signalement aide à améliorer le jeu : merci de prendre une minute pour décrire ce que tu as vu !</p>
+      <div class="fine">En partie, le fichier inclut les 30 dernières secondes de conduite dans le jeu, jusqu’à la pause ou au signalement.</div>
       <label class="fine" for="bugTxt">Ce que tu as vu (obligatoire)</label>
       <textarea id="bugTxt" rows="4" maxlength="2000"></textarea>
       <label class="fine" for="bugNick">Pseudo (facultatif)</label>
@@ -8264,6 +8265,30 @@ function rankLine() {
 const BugReport = (() => {
   const ADDR = 'jeu.gangstamen@gmail.com';
   const el = id => document.getElementById(id);
+  // Temps de simulation. Une pause locale ne consomme aucune seconde de l'historique.
+  const history = [];
+  let elapsed = 0, last = -1;
+  function reset() { elapsed = 0; last = -1; history.length = 0; }
+  function point() {
+    return { ms: Math.round(elapsed * 1000), voitures: locals.map(({ car: c }) => ({
+      x: +c.x.toFixed(2), z: +c.z.toFixed(2), kmh: Math.round(3.6 * Math.hypot(c.vx, c.vz)),
+      direction: +c.steer.toFixed(2), vie: Math.round(c.hp), active: !!c.alive
+    })) };
+  }
+  function record(dt) {
+    elapsed += dt;
+    if (elapsed - last < 0.1) return;
+    last = elapsed;
+    history.push(point());
+    while (history.length > 301 || history[0].ms < elapsed * 1000 - 30000) history.shift();
+  }
+  function trace() {
+    if (!started || !locals.length) return null;
+    const end = point();
+    const points = history.filter(p => p.ms >= end.ms - 30000 && p.ms < end.ms);
+    points.push(end);
+    return { finMs: end.ms, motif: Match.over ? 'fin' : paused && mode !== 'online' ? 'pause' : 'en cours', points };
+  }
   function report(comment, nick) {
     const L = (typeof locals !== 'undefined' && locals[0]) || null;
     const s = {};
@@ -8271,7 +8296,8 @@ const BugReport = (() => {
     return {
       jeu: 'Gangstamen', ville: (CITY && (CITY.id || CITY.name)) || 'chantenay', hd: !!HD, date: new Date().toISOString(),
       commentaire: comment, pseudo: nick || '',
-      position: L && L.mesh ? { x: Math.round(L.mesh.position.x), z: Math.round(L.mesh.position.z) } : null,
+      conduite: trace(),
+      position: started && L && L.car ? { x: Math.round(L.car.x), z: Math.round(L.car.z) } : null,
       mode: typeof mode !== 'undefined' ? mode : null, reglages: s,
       navigateur: navigator.userAgent, ecran: [screen.width, screen.height, devicePixelRatio || 1],
     };
@@ -8305,7 +8331,7 @@ const BugReport = (() => {
   }
   el('bugSent').addEventListener('keydown', e => e.stopPropagation());
   el('bugGo').addEventListener('click', send);
-  return { ADDR, report, send };
+  return { ADDR, report, send, record, reset };
 })();
 window.__bug = BugReport; // crochet de test (tools/run-tests.js)
 // =====================================================================================
@@ -14791,6 +14817,7 @@ function goalCard() {
   setTimeout(() => { addEventListener('keydown', off, true); addEventListener('pointerdown', off, true); }, 600); setTimeout(off, 9000);
 }
 function startGame(kind, sub) {
+  BugReport.reset();
   Audience.event('partie-' + kind + (sub ? '-' + sub : ''));
   soloKind = kind === 'solo' && sub === 'free' ? 'free' : 'hunt';
   Intro.stop();
@@ -15155,6 +15182,7 @@ function step(dt, now) {
   }
   updateFx(dt); updateTracers(dt); tramStep(dt);
   if (HD) hd.frame(dt, gx ? gx.cars() : []);
+  BugReport.record(dt);
   updateHud(dt);
   boardAcc += dt; if (boardAcc > 0.25) { boardAcc = 0; updateTeamBar(); updateClock(); if (!$('board').hidden) renderBoard(); }
   const c0 = locals[0].car;
